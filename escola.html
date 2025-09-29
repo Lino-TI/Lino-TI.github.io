@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P.I. 8115</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #1a2530);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .logo i {
+            font-size: 28px;
+            color: rgb(46, 0, 250);
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .search-bar {
+            flex-grow: 1;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            padding-left: 45px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-actions .btn {
+            background-color: rgb(46, 0, 250);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .user-actions .btn:hover {
+            background-color: #3e8e41;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgb(46, 0, 250);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            height: fit-content;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: #e8f5e9;
+            color: rgb(46, 0, 250);
+        }
+        
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Content Area */
+        .content {
+            flex-grow: 1;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, rgb(46, 0, 250), #fd8434);
+            color: rgb(255, 255, 255);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .welcome-banner h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: rgb(46, 0, 250);
+        }
+        
+        .card-header i {
+            font-size: 20px;
+        }
+        
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .card .progress {
+            height: 8px;
+            background-color: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .card .progress-bar {
+            height: 100%;
+            background-color: rgb(46, 0, 250);
+            border-radius: 4px;
+        }
+        
+        /* Activities Section */
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            color: #2c3e50;
+        }
+        
+        .activities {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .activity {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .activity:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgb(46, 0, 250);
+            font-size: 20px;
+        }
+        
+        .activity-content {
+            flex-grow: 1;
+        }
+        
+        .activity-title {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .activity-info {
+            color: #777;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .activity-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .activity-actions .btn {
+            padding: 8px 15px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background-color: rgb(46, 0, 250);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: #f1f1f1;
+            color: #333;
+        }
+        
+        /* Páginas ocultas inicialmente */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Resultados de pesquisa */
+        .search-results {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .search-result-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .search-result-item h3 {
+            color: rgb(46, 0, 250);
+            margin-bottom: 5px;
+        }
+        
+        .search-result-item p {
+            color: #666;
+        }
+        
+        /* Tabelas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Mensagens */
+        .message {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .message:last-child {
+            border-bottom: none;
+        }
+        
+        .message-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgb(46, 0, 250);
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .message-content {
+            flex-grow: 1;
+        }
+        
+        .message-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .message-preview {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .message-time {
+            color: #999;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .message-unread {
+            background-color: #f0f9ff;
+        }
+        
+        /* Disciplinas */
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .subject-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .subject-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgb(46, 0, 250);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .footer-section {
+            flex: 1;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: rgb(0, 0, 0);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid #3c4e60;
+            color: #aaa;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-bar {
+                width: 100%;
+                margin: 10px 0;
+            }
+            
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .subject-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" onclick="showPage('inicio')">
+                    <img src="Logo.jpeg">
+                    <h1>P.S.E.J.A.</h1>
+                </div>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Pesquisar Membros, NR's, Legislação...">
+                </div>
+                <div class="user-actions"></div>
+                    <div class="user-profile" onclick="showPage('perfil')">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+<style>
+    img {
+        width: 75px;
+        height: auto;
+    }
+</style>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a onclick="showPage('inicio')" class="active"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a onclick="showPage('atividades')"><i class="fas fa-tasks"></i> NR's 8115</a></li>
+                    <li><a onclick="showPage('notas')"><i class="fas fa-chart-bar"></i>Membros da P.S.E.J.A.</a></li>
+                    <li><a onclick="showPage('frequencia')"><i class="fas fa-check"></i> Legislação.</a></li>
+                    <li><a onclick="showPage('disciplinas')"><i class="fas fa-book"></i> E.C.A.</a></li>
+                    <li><a onclick="showPage('horarios')"><i class="fas fa-list"></i> Normas Regulamentadas.</a></li>
+                    <li><a onclick="showPage('mensagens')"><i class="fas fa-envelope"></i> Mensagens.</a></li>
+                    <li><a onclick="showPage('sair')"><i class="fas fa-sign-out-alt"></i> Sair.</a></li>
+                </ul>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Página Inicial -->
+                <div id="inicio" class="page active">
+                    <div class="welcome-banner">
+                        <h2>Bem-vindo ao site da P.S.E.J.A.!</h2>
+                        <p>Aqui você pode encontrar todas as informações que precisa.</p>
+                    </div>
+
+                    <div class="cards-container">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <h3>Encontre as informações necessárias para garantir seu conhecimento.</h3>
+                            </div>
+                            <p>Leia as NR's ou a legislação nas opções ao lado.</p>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 100%"></div>
+                            </div>
+                            <p>Não se esqueça, você pode se candidatar para se tornar um membro.</p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-calendar-check"></i>
+                                <h3>Próximas Palestras.</h3>
+                            </div>
+                            <p>Palestra com o corpo de bombeiros e técnica em segurança do trabalho.</p>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 100%"></div>
+                            </div>
+                            <p>Data: 20/11/2025 (20 de novembro).</p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <h3>Estamos a procura de um novo membro.</h3>
+                            </div>
+                            <p>Como se candidatar? acesse, nas opções ao lado, a página "Membros Da P.S.E.J.A.</p>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 100%"></div>
+                            </div>
+                            <p>Boa Sorte.</p>
+                        </div>
+                    </div>
+
+                    <h2 class="section-title">Acesso rapido</h2>
+                    <div class="activities">
+                        <div class="activity">
+                            <div class="activity-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h3 class="activity-title">Artigo 405 do decreto 5.452/1943</h3>
+                                <p class="activity-info">Veda o trabalho do menor em locais perigosos, insalubres ou que possam prejudicar sua moralidade (ambientes corruptos, antiéticos, etc).</p>
+                                <p></p>
+                                <div class="activity-actions">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="activity">
+                            <div class="activity-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h3 class="activity-title">Artigo 424 do Decreto 5.452/1943</h3>
+                                <p class="activity-info">O Artigo 424 da CLT estabelece que é dever dos responsáveis legais de menores, como pais, mães ou tutores, afastá-los de empregos que diminuam consideravelmente o seu tempo de estudo, reduzam o tempo de repouso necessário à sua saúde e constituição física, ou prejudiquem a sua educação moral.</p>
+                                <p></p>
+                                <div class="activity-actions">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="activity">
+                            <div class="activity-icon">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h3 class="activity-title">Artigo 432 do decreto 5.452/1943</h3>
+                                <p class="activity-info"> Estabelece que a jornada de trabalho do menor não pode ultrapassar seis horas diárias.</p>
+                                <p></p>
+                                <div class="activity-actions">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Página de Atividades -->
+                <div id="atividades" class="page">
+                    <h2 class="section-title">NR's 8115</h2>
+                    <div class="activities">
+                        <div class="activity">
+                            <div class="activity-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h3 class="activity-title">NR839</h3>
+                                <p class="activity-info">O jovem aprendiz não deve realizar deslocamentos externos quando houver risco à sua integridade física ou saúde.Qualquer deslocamento autorizado deve ser acompanhado por profissional qualificado ou realizado em veículo seguro, com uso obrigatório de EPIs adequados.Em situações de emergência ou risco elevado, a empresa deve garantir que o aprendiz permaneça em local seguro, com supervisão e comunicação constante.</p>
+                                <p></p>
+                                <div class="activity-actions">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="activity">
+                            <div class="activity-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h3 class="activity-title">NR840</h3>
+                                <p class="activity-info">A carga horária mínima de formação teórica deverá corresponder a 30% da jornada contratual.As empresas devem garantir que o conteúdo teórico seja compatível com a atividade prática desempenhada.O instrutor ou mentor responsável deve ter qualificação pedagógica reconhecida.</p>
+                                <p></p>
+                                <div class="activity-actions">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="activity">
+                            <div class="activity-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h3 class="activity-title">NR841</h3>
+                                <p class="activity-info">A cada 3 meses o jovem aprendiz deverá passar por avaliação prática, é responsabilidade da empresa fornecer feedback formal com metas de melhoria e reconhecimento de desempenho.</p>
+                                <p></p>
+                                <div class="activity-actions">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="activity">
+                            <div class="activity-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h3 class="activity-title">NR842</h3>
+                                <p class="activity-info">Diz respeito a criação da P.S.E.J.A.(Proteção externa do jovem aprendiz)</p>
+                                <p>Estabelece diretrizes sobre a P.S.E.J.A, onde esta organização irá garantir a proteção do jovem aprendiz, com comunicação aberta e garantia dos seus direitos CLT.</p>
+                                <div class="activity-actions">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Página de Notas -->
+                <div id="notas" class="page">
+                    <h2 class="section-title">Membros Oficiais.</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-brain"></i>
+                            <h3>Carla Da Silva Pereira.</h3>
+                        </div>
+                        <p>Pedagógico</p>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                        <p></p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-book"></i>
+                            <h3>Daine Quadros.</h3>
+                        </div>
+                        <p>Professora.</p>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                        <p></p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-user"></i>
+                            <h3>Gabriel Lino.</h3>
+                        </div>
+                        <p>Jovem Aprendiz.</p>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                        <p></p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-user"></i>
+                            <h3>Ana Carolina </h3>
+                        </div>
+                        <p>Jovem Aprendiz</p>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                        <p></p>
+                    </div>
+                </div>
+
+                <!-- Página de Frequência -->
+                <div id="frequencia" class="page">
+                    <h2 class="section-title">Consoliodação das Leis Trabalhistas.</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-calendar"></i>
+                            <h3>Decreto de lei N° 5.452/1943</h3>
+                        </div>
+                        <p>A CLT, criada em 1943, é a principal legislação que rege as relações trabalhistas no Brasil. Ela foi estabelecida para proteger os direitos dos trabalhadores e assegurar condições justas de trabalho.</p>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                        <p>Acesse Decreto N° 5.452/1943  para obter mais informações.</p>
+                    </div>
+                    
+                    <h2 class="section-title">Detalhes por Legislação.</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-book"></i>
+                            <h3>Artigo 405 do decreto 5.452/1943</h3>
+                        </div>
+                        <p>Veda o trabalho do menor em locais perigosos, insalubres ou que possam prejudicar sua moralidade (ambientes corruptos, antiéticos, etc).</p>
+                        <div class="progress">
+                            <div class="progress-bar" style="width:100%"></div>
+                        </div>
+                        <p></p>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-book"></i>
+                            <h3>Artigo 424 do Decreto 5.452/1943</h3>
+                        </div>
+                        <p>O Artigo 424 da CLT estabelece que é dever dos responsáveis legais de menores, como pais, mães ou tutores, afastá-los de empregos que diminuam consideravelmente o seu tempo de estudo, reduzam o tempo de repouso necessário à sua saúde e constituição física, ou prejudiquem a sua educação moral.</p>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                        <p></p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-book"></i>
+                            <h3>Artigo 432 do Decreto 5.452/1943</h3>
+                        </div>
+                        <p>Estabelece que a jornada de trabalho do menor não pode ultrapassar seis horas diárias.
+</p>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                        <p></p>
+                    </div>
+                </div>
+
+                <!-- Página de Disciplinas -->
+                <div id="disciplinas" class="page">
+                    <h2 class="section-title">Estatuto Da Criança e Do Adolescente.</h2>
+                    
+                        
+                        <div class="subject-card">
+                            <div class="subject-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3>Artigo 60 Lei N° 8.069/1990</h3>
+                            <p> Art. 60. É proibido qualquer trabalho a menores de quatorze anos de idade, salvo na condição de aprendiz</p>
+                            <p></p>
+                            <p></p>
+                        </div>
+                        
+                        <div class="subject-card">
+                            <div class="subject-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3>Artigo 61 Lei N° 8.069/1990</h3>
+                            <p>A proteção ao trabalho do adolescente é regulada por legislação especial, sem prejuízo do disposto neste Capítulo.</p>
+                            <p></p>
+                            <p></p>
+                        </div>
+                        
+                        <div class="subject-card">
+                            <div class="subject-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3>Artigo 67 Lei N° 8.069/1990</h3>
+                            <p>Jornada de trabalho de até 6 horas diárias para o aprendiz.Proibição de trabalho noturno (entre 22h e 5h).Proibição de trabalho em locais perigosos, insalubres ou penosos.Garantia de tempo para frequentar a escola.
+</p>
+                            <p></p>
+                            <p></p>
+                        </div>
+                        
+                        <div class="subject-card">
+                            <div class="subject-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3>Artigo 69 Lei N° 8.069/1990</h3>
+                            <p>O adolescente tem direito à profissionalização e ao acesso a cursos e programas que promovam sua formação para o mundo do trabalho.</p>
+                            <p></p>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Página de Horários -->
+                <div id="horarios" class="page">
+                    <h2 class="section-title">Normas aplicaveis ao jovem aprendiz.</h2>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Número</th>
+                                <th>Descrição</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>NR6</td>
+                                <td>A Norma Regulamentadora nº 6 (NR-06), conforme classificação estabelecida na Portaria SIT n° 787, de 29 de novembro de 2018, é norma especial, posto que regulamenta a execução do trabalho com uso de Equipamentos de Proteção Individual (EPI), sem estar condicionada a setores ou atividades econômicas específicas.</td>
+                            </tr>
+                            <tr>
+                                <td>NR7</td>
+                                <td>A NR-07 é caracterizada como Norma Geral pela Portaria SIT nº 787, de 28 de novembro de 2018, vez que regulamenta aspecto decorrente da relação jurídica prevista na Lei, qual seja, a saúde do trabalhador, sem estar condicionada a outros requisitos, como atividades, instalações, equipamentos ou setores e atividades econômicos específicos.</td>
+                            </tr>
+                            <tr>
+                                <td>NR9</td>
+                                <td>Caracterizada como Norma Geral pela Portaria SIT nº 787, de 28 de novembro de 2018, a redação original da norma estabelecia a obrigatoriedade de avaliar os riscos ambientais, assim considerados, além dos agentes físicos, químicos e biológicos, outros riscos não considerados insalubres e perigosos, de forma a promover sua neutralização ou eliminação por meio de medidas de proteção coletiva ou individual.</td>
+                            </tr>
+                            <tr>
+                                <td>NR15</td>
+                                <td>A NR-15 estabelece as atividades que devem ser consideradas insalubres, gerando direito ao adicional de insalubridade aos trabalhadores. É composta de uma parte geral e mantém 13 anexos, que definem os Limites de Tolerância para agentes físicos, químicos e biológicos, quando é possível quantificar a contaminação do ambiente, ou listando ou mencionando situações em que o trabalho é considerado insalubre qualitativamente.</td>
+                            </tr>
+                            <tr>
+                                <td>NR17</td>
+                                <td>Caracterizada como Norma Geral pela Portaria SIT nº 787, de 28 de novembro de 2018, a redação da NR-17 estabelece parâmetros para permitir a adaptação das condições de trabalho às características psicofisiológicas dos trabalhadores.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Página de Mensagens -->
+                <div id="mensagens" class="page">
+                    <h2 class="section-title">Minhas Mensagens</h2>
+                    
+                    <div class="activities">
+                        <div class="message message-unread">
+                            <div class="message-avatar">HG</div>
+                            <div class="message-content">
+                                <div class="message-title">Henrique Gil.</div>
+                                <div class="message-preview">Em meu trabalho, estou realizando funções que...</div>
+                                <div class="message-time">Jovem aprendiz.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="message">
+                            <div class="message-avatar">LV</div>
+                            <div class="message-content">
+                                <div class="message-title">Lucas Varella</div>
+                                <div class="message-preview">Meu chefe tem ficado cada vez mais próximo e com assuntos...</div>
+                                <div class="message-time">Jovem Aprendiz.</div>
+                            </div>
+                        </div>
+                        
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Página de Perfil -->
+                <div id="perfil" class="page">
+                    <h2 class="section-title">Meu Perfil</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-user"></i>
+                            <h3>Informações Pessoais</h3>
+                        </div>
+                        <div style="display: flex; gap: 20px; align-items: center;">
+                            <div class="user-avatar" style="width: 80px; height: 80px; font-size: 32px;">JS</div>
+                            <div>
+                                <p><strong>Nome:</strong> João Silva</p>
+                                <p><strong>Matrícula:</strong> 2023001234</p>
+                                <p><strong>Turma:</strong> 3º Ano B</p>
+                                <p><strong>Email:</strong> joao.silva@escolars.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Desempenho Acadêmico</h3>
+                        </div>
+                        <p><strong>Média Geral:</strong> 8.8</p>
+                        <p><strong>Frequência Geral:</strong> 92%</p>
+                        <p><strong>Posição na Turma:</strong> 5º lugar</p>
+                    </div>
+                </div>
+
+                <!-- Resultados de Pesquisa -->
+                <div id="resultados-pesquisa" class="page">
+                    <h2 class="section-title">Resultados da Pesquisa</h2>
+                    <div class="search-results">
+                        <div id="search-results-container">
+                            <!-- Os resultados da pesquisa serão exibidos aqui -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Página de Sair -->
+                <div id="sair" class="page">
+                    <h2 class="section-title">Sair</h2>
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <h3>Confirmação de Saída</h3>
+                        </div>
+                        <p>Você tem certeza que deseja sair do sistema?</p>
+                        <div class="activity-actions">
+                            <button class="btn btn-primary" onclick="alert('Você foi desconectado com sucesso!')">Sim, Sair</button>
+                            <button class="btn btn-secondary" onclick="showPage('inicio')">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sinapsia</h3>
+                    <p>A plataforma educacional completa para alunos e professores.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Portal do Professor</a></li>
+                        <li><a href="#">Biblioteca Virtual</a></li>
+                        <li><a href="#">Calendário Escolar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> linosusej16@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> (55) 54 - 99158-3594</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Caxias Do Sul, RS</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Sinapsia - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados de exemplo para a pesquisa
+        const searchData = [
+            { title: "Notas de Português", description: "Suas notas na disciplina de Português", category: "notas", page: "notas" },
+            { title: "Frequência de Matemática", description: "Seu registro de frequência em Matemática", category: "frequencia", page: "frequencia" },
+            { title: "Atividade de Redação", description: "Redação - Gênero Dissertativo - Entrega até 25/05", category: "atividades", page: "atividades" },
+            { title: "Notas de Química", description: "Suas notas na disciplina de Química", category: "notas", page: "notas" },
+            { title: "Frequência Geral", description: "Seu percentual geral de frequência", category: "frequencia", page: "frequencia" },
+            { title: "Exercícios de Trigonometria", description: "Exercícios de Matemática - Entrega até 22/05", category: "atividades", page: "atividades" }
+        ];
+
+        // Função para mostrar uma página e esconder as outras
+        function showPage(pageId) {
+            // Esconder todas as páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostrar a página solicitada
+            document.getElementById(pageId).classList.add('active');
+            
+            // Atualizar o menu lateral
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Encontrar o link correspondente à página e marcá-lo como ativo
+            const activeLink = document.querySelector(`.sidebar-menu a[onclick="showPage('${pageId}')"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        // Funcionalidade da barra de pesquisa
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const searchTerm = this.value.toLowerCase().trim();
+                
+                if (searchTerm) {
+                    // Filtrar os resultados da pesquisa
+                    const results = searchData.filter(item => 
+                        item.title.toLowerCase().includes(searchTerm) || 
+                        item.description.toLowerCase().includes(searchTerm) ||
+                        item.category.toLowerCase().includes(searchTerm)
+                    );
+                    
+                    // Exibir resultados
+                    showSearchResults(results, searchTerm);
+                    
+                    // Limpar o campo de pesquisa
+                    this.value = '';
+                }
+            }
+        });
+
+        // Função para exibir os resultados da pesquisa
+        function showSearchResults(results, searchTerm) {
+            const resultsContainer = document.getElementById('search-results-container');
+            
+            if (results.length > 0) {
+                let html = `<p>Resultados para: <strong>${searchTerm}</strong></p>`;
+                
+                results.forEach(result => {
+                    html += `
+                        <div class="search-result-item">
+                            <h3>${result.title}</h3>
+                            <p>${result.description}</p>
+                            <button class="btn btn-primary" onclick="showPage('${result.page}')">Ir para ${result.category}</button>
+                        </div>
+                    `;
+                });
+                
+                resultsContainer.innerHTML = html;
+            } else {
+                resultsContainer.innerHTML = `
+                    <p>Nenhum resultado encontrado para: <strong>${searchTerm}</strong></p>
+                    <p>Tente usar termos diferentes ou mais genéricos.</p>
+                `;
+            }
+            
+            // Mostrar a página de resultados
+            showPage('resultados-pesquisa');
+        }
+
+        // Simulação de entrega de atividade
+        const entregarButtons = document.querySelectorAll('.btn-primary');
+        entregarButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const activityTitle = this.closest('.activity').querySelector('.activity-title').textContent;
+                alert(`Entregar atividade: ${activityTitle}\n\nAqui seria aberto um modal para upload do arquivo da atividade.`);
+            });
+        });
+    </script>
+</body>
+</html>
